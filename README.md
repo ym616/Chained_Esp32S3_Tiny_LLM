@@ -1,6 +1,6 @@
 # Chained ESP32-S3 Tiny LLM
 
-This project is a distributed 3-node inference pipeline running an 86.5M parameter LLaMA-style transformer across three ESP32-S3 (N16R8) microcontrollers, connected together over a 921,600 baud UART ring. The model is fine-tuned to give Gordon Ramsay-style roasts whenever you feed it compiler or runtime errors over serial.
+This project is a distributed 3-node inference pipeline running an 86.5M parameter LLaMA-style transformer across three ESP32-S3 (N16R8) microcontrollers, connected together over a 921,600 baud UART ring. The model is fine-tuned to generate responses whenever you feed it compiler or runtime errors over serial.
 
 ---
 
@@ -160,7 +160,7 @@ esptool.py --chip esp32s3 -p COM_PORT --baud 921600 write_flash --flash_mode dio
 2. Open your serial monitor at **115,200 baud** with line endings set to **Both NL & CR** or **Newline**.
 3. **Power Buffer**: Node 1 counts down 15 seconds so Nodes 2 and 3 have time to boot up and stabilize on the shared 5V bus. You can hit `ENTER` at any time if you want to skip the wait.
 4. Once the ring ping passes, the prompt will pop up.
-5. Type in any compiler error or runtime exception and watch it roast your code.
+5. Type in any compiler error or runtime exception and hit enter to generate a response.
 
 ### Example Console Session
 
@@ -190,13 +190,13 @@ esptool.py --chip esp32s3 -p COM_PORT --baud 921600 write_flash --flash_mode dio
 Ring pipeline: Node 1 -> Node 2 -> Node 3 -> Node 1 is ACTIVE.
 
 ========================================================
-     CHEF GORDON RAMSAY ESP32-S3 CLUSTER READY!         
+     ESP32-S3 TINY LLM CLUSTER READY!         
 ========================================================
 How to use: Type an error into Serial Monitor & hit ENTER.
 Examples:   'NullPointerException' or 'SyntaxError' or 'panic'
 
 > NullPointerException
-[Chef Gordon Ramsay]: You donkey! A NullPointerException?! You're serving up empty pointers like raw chicken on a dirty plate! Initialize your variables or get out of my kitchen!
+[Tiny LLM]: NullPointerException detected: an uninitialized or null object reference was accessed at runtime. Verify your variable initialization before calling methods on it.
 ```
 
 ---
@@ -206,7 +206,7 @@ Examples:   'NullPointerException' or 'SyntaxError' or 'panic'
 If you want to retrain the model from scratch or tweak the dataset, run the pipeline in this order:
 
 ```bash
-# 1. Generate synthetic error and roast paired dataset (300,000 samples)
+# 1. Generate synthetic training dataset (300,000 samples)
 py generate_dataset.py
 
 # 2. Train custom 2048-token SentencePiece tokenizer
@@ -242,7 +242,7 @@ chained_esp32s3_tiny_llm/
 │   ├── model.py           # Transformer architecture (RMSNorm, RoPE, SwiGLU)
 │   └── train.py           # PyTorch training loop
 │
-├── generate_dataset.py    # Synthetic error-roast dataset generator
+├── generate_dataset.py    # Synthetic training dataset generator
 ├── gen_vocab.py           # SentencePiece vocabulary generator
 ├── train_tiny_llm.py      # Training script for 86.5M parameter model
 ├── split_model.py         # 4-bit quantizer and cluster slicing script

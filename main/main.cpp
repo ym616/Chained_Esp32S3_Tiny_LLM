@@ -337,9 +337,7 @@ void compute_layers(float* x, int pos) {
     }
 }
 
-// ========================================================
-// Bulletproof Ring Packet Protocol with Sequence Position
-// ========================================================
+// Ring packet protocol with sequence position
 #define MAGIC_0 0xA5
 #define MAGIC_1 0x5A
 

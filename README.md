@@ -1,10 +1,6 @@
-# Chained ESP32-S3 Tiny LLM
 
-<<<<<<< HEAD
-A distributed 3-node inference pipeline running an 86.5M parameter LLaMA-style transformer across three ESP32-S3 (N16R8) microcontrollers over a 921,600 baud UART ring. The model is fine-tuned to produce Gordon Ramsay-style roasts in response to compiler and runtime errors sent over serial.
-=======
 This project is a distributed 3-node inference pipeline running an 86.5M parameter LLaMA-style transformer across three ESP32-S3 (N16R8) microcontrollers, connected together over a 921,600 baud UART ring. The model is fine-tuned to generate responses whenever you feed it compiler or runtime errors over serial.
->>>>>>> 1e8ef99733fec713dd1061598372db11f1050b4d
+
 
 ---
 
